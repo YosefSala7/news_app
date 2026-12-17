@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/core/provider/settings_provider.dart';
 import 'package:news_app/core/routes/app_routes.dart';
 import 'package:news_app/core/routes/gen_routes.dart';
 import 'package:news_app/core/services/loading_services.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:news_app/core/theme/app_theme.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   configLoading();
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => SettingsProvider(),
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -15,12 +23,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final settingsProvider = Provider.of<SettingsProvider>(context);
     return MaterialApp(
       builder: EasyLoading.init(builder: BotToastInit()),
       navigatorObservers: [BotToastNavigatorObserver()],
       initialRoute: AppRoutes.splashScreen,
       onGenerateRoute: onGenerateRoute,
       debugShowCheckedModeBanner: false,
+      locale: Locale(settingsProvider.language),
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: settingsProvider.themeMode,
     );
   }
 }
