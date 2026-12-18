@@ -28,6 +28,14 @@ class $AssetsFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/arrow_left_icn.png
+  AssetGenImage get arrowLeftIcn =>
+      const AssetGenImage('assets/icons/arrow_left_icn.png');
+
+  /// File path: assets/icons/arrow_right_icn.png
+  AssetGenImage get arrowRightIcn =>
+      const AssetGenImage('assets/icons/arrow_right_icn.png');
+
   /// File path: assets/icons/down_arrow.png
   AssetGenImage get downArrow =>
       const AssetGenImage('assets/icons/down_arrow.png');
@@ -63,6 +71,8 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    arrowLeftIcn,
+    arrowRightIcn,
     downArrow,
     errorIcon,
     globealIcn,

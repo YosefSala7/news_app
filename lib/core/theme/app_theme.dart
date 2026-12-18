@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:news_app/core/theme/app_colors.dart';
 
 abstract class AppTheme {
-
   static final ThemeData light = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
@@ -276,6 +275,7 @@ abstract class AppTheme {
       // ---------------- Display ----------------
       // size: 57 | lineHeight: 64 | weight: regular | spacing: -0.25
       displayLarge: TextStyle(
+        fontFamily: "Inter",
         fontSize: 57,
         height: 64 / 57,
         fontWeight: FontWeight.w400,
@@ -284,6 +284,7 @@ abstract class AppTheme {
       ),
       // size: 45 | lineHeight: 52 | weight: regular | spacing: 0.0
       displayMedium: TextStyle(
+        fontFamily: "Inter",
         fontSize: 45,
         height: 52 / 45,
         fontWeight: FontWeight.w400,
@@ -292,6 +293,7 @@ abstract class AppTheme {
       ),
       // size: 36 | lineHeight: 44 | weight: regular | spacing: 0.0
       displaySmall: TextStyle(
+        fontFamily: "Inter",
         fontSize: 36,
         height: 44 / 36,
         fontWeight: FontWeight.w400,
@@ -302,6 +304,7 @@ abstract class AppTheme {
       // ---------------- Headline ----------------
       // size: 32 | lineHeight: 40 | weight: regular | spacing: 0.0
       headlineLarge: TextStyle(
+        fontFamily: "Inter",
         fontSize: 32,
         height: 40 / 32,
         fontWeight: FontWeight.w400,
@@ -310,6 +313,7 @@ abstract class AppTheme {
       ),
       // size: 28 | lineHeight: 36 | weight: regular | spacing: 0.0
       headlineMedium: TextStyle(
+        fontFamily: "Inter",
         fontSize: 28,
         height: 36 / 28,
         fontWeight: FontWeight.w400,
@@ -318,6 +322,7 @@ abstract class AppTheme {
       ),
       // size: 24 | lineHeight: 32 | weight: regular | spacing: 0.0
       headlineSmall: TextStyle(
+        fontFamily: "Inter",
         fontSize: 24,
         height: 32 / 24,
         fontWeight: FontWeight.w400,
@@ -328,14 +333,16 @@ abstract class AppTheme {
       // ---------------- Title ----------------
       // size: 22 | lineHeight: 28 | weight: regular | spacing: 0.0
       titleLarge: TextStyle(
+        fontFamily: "Inter",
         fontSize: 22,
         height: 28 / 22,
         fontWeight: FontWeight.w400,
         letterSpacing: 0.0,
         color: AppColors.darkPrimaryText,
       ),
-      // size: 20 (معدّل من 16 في الجدول عشان يبقى في سايز 20) | lineHeight: 24 | weight: medium | spacing: 0.15
+      // size: 20  | lineHeight: 24 | weight: medium | spacing: 0.15
       titleMedium: TextStyle(
+        fontFamily: "Inter",
         fontSize: 20,
         height: 24 / 20,
         fontWeight: FontWeight.w500,
@@ -344,6 +351,7 @@ abstract class AppTheme {
       ),
       // size: 14 | lineHeight: 20 | weight: medium | spacing: 0.1
       titleSmall: TextStyle(
+        fontFamily: "Inter",
         fontSize: 14,
         height: 20 / 14,
         fontWeight: FontWeight.w500,
@@ -354,6 +362,7 @@ abstract class AppTheme {
       // ---------------- Body ----------------
       // size: 16 | lineHeight: 24 | weight: regular | spacing: 0.5
       bodyLarge: TextStyle(
+        fontFamily: "Inter",
         fontSize: 16,
         height: 24 / 16,
         fontWeight: FontWeight.w400,
@@ -362,6 +371,7 @@ abstract class AppTheme {
       ),
       // size: 14 | lineHeight: 20 | weight: regular | spacing: 0.25
       bodyMedium: TextStyle(
+        fontFamily: "Inter",
         fontSize: 14,
         height: 20 / 14,
         fontWeight: FontWeight.w400,
@@ -370,6 +380,7 @@ abstract class AppTheme {
       ),
       // size: 12 | lineHeight: 16 | weight: regular | spacing: 0.4
       bodySmall: TextStyle(
+        fontFamily: "Inter",
         fontSize: 12,
         height: 16 / 12,
         fontWeight: FontWeight.w400,
@@ -380,6 +391,7 @@ abstract class AppTheme {
       // ---------------- Label ----------------
       // size: 14 | lineHeight: 20 | weight: medium | spacing: 0.1
       labelLarge: TextStyle(
+        fontFamily: "Inter",
         fontSize: 14,
         height: 20 / 14,
         fontWeight: FontWeight.w500,
@@ -388,6 +400,7 @@ abstract class AppTheme {
       ),
       // size: 12 | lineHeight: 16 | weight: medium | spacing: 0.5
       labelMedium: TextStyle(
+        fontFamily: "Inter",
         fontSize: 12,
         height: 16 / 12,
         fontWeight: FontWeight.w500,
@@ -396,6 +409,7 @@ abstract class AppTheme {
       ),
       // size: 11 | lineHeight: 16 | weight: medium | spacing: 0.5
       labelSmall: TextStyle(
+        fontFamily: "Inter",
         fontSize: 11,
         height: 16 / 11,
         fontWeight: FontWeight.w500,

@@ -46,6 +46,7 @@ dependencies:
   bot_toast: ^4.1.3
   cached_network_image: ^4.1.2
   provider:
+  action_slider: ^0.7.0
 
 dev_dependencies:
   flutter_test:
