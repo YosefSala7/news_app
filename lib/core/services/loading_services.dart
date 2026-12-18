@@ -10,8 +10,8 @@ void configLoading() {
     ..radius = 12.0
     ..maskType = EasyLoadingMaskType.black
     ..backgroundColor = Colors.white
-    ..indicatorColor = AppColors.lightTextPrimary
-    ..textColor = AppColors.lightTextPrimary
+    ..indicatorColor = AppColors.black
+    ..textColor = AppColors.black
     ..userInteractions = false
     ..dismissOnTap = false;
 }
