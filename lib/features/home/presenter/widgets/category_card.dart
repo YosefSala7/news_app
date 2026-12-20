@@ -74,7 +74,6 @@ class CategoryCard extends StatelessWidget {
                     child: Align(
                       alignment: AlignmentGeometry.centerEnd,
                       child: Text(
-                        
                         'View All',
                         style: textTheme.titleLarge?.copyWith(
                           color: AppColors.primaryText(context),
