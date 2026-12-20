@@ -65,7 +65,7 @@ abstract class AppColors {
   // ==========================================
 
   static bool isDark(BuildContext context) {
-    return Provider.of<SettingsProvider>(context).isDark();
+    return Provider.of<SettingsProvider>(context,listen: false).isDark();
   }
 
   // ==========================================

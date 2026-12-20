@@ -88,6 +88,10 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/Rectangle 2.png
+  AssetGenImage get rectangle2 =>
+      const AssetGenImage('assets/images/Rectangle 2.png');
+
   /// File path: assets/images/busniess_dark.webp
   AssetGenImage get busniessDark =>
       const AssetGenImage('assets/images/busniess_dark.webp');
@@ -154,6 +158,7 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+    rectangle2,
     busniessDark,
     busniessLight,
     entertainmentDark,

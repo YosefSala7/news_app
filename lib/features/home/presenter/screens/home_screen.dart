@@ -5,6 +5,7 @@ import 'package:news_app/core/provider/settings_provider.dart';
 import 'package:news_app/core/theme/app_colors.dart';
 import 'package:news_app/features/home/data/models/category_model.dart';
 import 'package:news_app/features/home/presenter/widgets/category_card.dart';
+import 'package:news_app/features/home/presenter/widgets/category_page.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -210,9 +211,9 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: SafeArea(
-          child: SingleChildScrollView(
-            child: category == null
-                ? Column(
+          child: category == null
+              ? SingleChildScrollView(
+                  child: Column(
                     crossAxisAlignment: .start,
                     spacing: 16,
                     children: [
@@ -232,9 +233,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         );
                       }),
                     ],
-                  )
-                : Text(category!),
-          ),
+                  ),
+                )
+              : Column(
+                spacing: 16,
+                  children: [
+                    Expanded(child: CategoryPage(category: category!)),
+                  ],
+                ),
         ),
       ),
     );
