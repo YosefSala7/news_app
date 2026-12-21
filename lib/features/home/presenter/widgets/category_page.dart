@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/provider/sources_provider.dart';
+import 'package:news_app/features/home/presenter/widgets/loading_tab_bar.dart';
 import 'package:news_app/features/home/presenter/widgets/news_card.dart';
 import 'package:news_app/features/home/presenter/widgets/tab_item.dart';
 import 'package:provider/provider.dart';
@@ -19,7 +20,7 @@ class _CategoryPageState extends State<CategoryPage> {
     return Column(
       spacing: 16,
       children: [
-        if (sourcesProvider.isLoading) CircularProgressIndicator(),
+        if (sourcesProvider.isLoading) LoadingTabBar(),
         if (sourcesProvider.errorMsg != null) Text(sourcesProvider.errorMsg!),
         if (sourcesProvider.sources.isNotEmpty)
           DefaultTabController(
@@ -33,6 +34,7 @@ class _CategoryPageState extends State<CategoryPage> {
                 setState(() {
                   selectedIndex = value;
                 });
+                
               },
               tabs: sourcesProvider.sources.map((e) {
                 return TabItem(
@@ -43,6 +45,8 @@ class _CategoryPageState extends State<CategoryPage> {
               }).toList(),
             ),
           ),
+        if (sourcesProvider.sources.isEmpty)
+          Text("There Is No Sources For These Language"),
         Expanded(
           child: ListView.separated(
             separatorBuilder: (context, index) {
