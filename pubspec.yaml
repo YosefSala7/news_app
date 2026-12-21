@@ -47,6 +47,8 @@ dependencies:
   cached_network_image: ^4.1.2
   provider:
   action_slider: ^0.7.0
+  http: ^1.7.0
+  dartz: ^0.10.1
 
 dev_dependencies:
   flutter_test:

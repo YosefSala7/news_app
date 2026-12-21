@@ -13,6 +13,7 @@ class NewsCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final textTheme = Theme.of(context).textTheme;
     final settingsProvider = Provider.of<SettingsProvider>(context);
+    
     return Bounceable(
       onTap: () {
         showModalBottomSheet(

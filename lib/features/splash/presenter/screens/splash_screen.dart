@@ -22,7 +22,11 @@ class SplashScreen extends StatelessWidget {
 
   void _navigate(BuildContext context) async {
     await Future.delayed(Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(context, AppRoutes.homeScreen);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        AppRoutes.homeScreen,
+        (route) => false,
+      );
     });
   }
 }

@@ -7,9 +7,14 @@ class TabItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Text(
-      title,
-      style: isSelected ? textTheme.bodyLarge : textTheme.titleSmall,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4.0),
+      child: Text(
+        title,
+        style: isSelected
+            ? textTheme.bodyLarge?.copyWith(fontWeight: .bold)
+            : textTheme.titleSmall,
+      ),
     );
   }
 }
