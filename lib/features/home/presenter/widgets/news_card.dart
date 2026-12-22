@@ -1,19 +1,20 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
-import 'package:news_app/core/gen/assets.gen.dart';
+import 'package:news_app/core/models/articles_model.dart';
 import 'package:news_app/core/provider/settings_provider.dart';
 import 'package:news_app/core/theme/app_colors.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class NewsCard extends StatelessWidget {
-  const new({super.key});
-
+  new({super.key, required this.article});
+  ArticlesModel article;
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final textTheme = Theme.of(context).textTheme;
     final settingsProvider = Provider.of<SettingsProvider>(context);
-    
     return Bounceable(
       onTap: () {
         showModalBottomSheet(
@@ -43,12 +44,62 @@ class NewsCard extends StatelessWidget {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: Assets.images.rectangle2.image(),
+                          child:
+                              (article.urlToImage == null ||
+                                  article.urlToImage!.trim().isEmpty)
+                              ? Container(
+                                  width: double.infinity,
+                                  height: 200,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .surfaceContainerHighest,
+                                  child: Icon(
+                                    Icons.image_not_supported_outlined,
+                                    size: 40,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                                  ),
+                                )
+                              : CachedNetworkImage(
+                                  imageUrl: article.urlToImage!,
+                                  width: double.infinity,
+                                  height: 200,
+                                  fit: BoxFit.cover,
+                                  placeholder: (context, url) =>
+                                      Skeletonizer.zone(
+                                        effect: settingsProvider.isDark()
+                                            ? ShimmerEffect.dark()
+                                            : ShimmerEffect(),
+                                        child: Bone(
+                                          width: double.infinity,
+                                          height: 200,
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                      ),
+                                  errorWidget: (context, url, error) =>
+                                      Container(
+                                        width: double.infinity,
+                                        height: 200,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .surfaceContainerHighest,
+                                        child: Icon(
+                                          Icons.broken_image_outlined,
+                                          size: 40,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurfaceVariant,
+                                        ),
+                                      ),
+                                ),
                         ),
                         Text(
                           maxLines: 5,
                           overflow: .ellipsis,
-                          "A 40-year-old man has fallen approximately 200 feet to his death while canyoneering with three others at Zion National Park in Utah, authorities confirmed.The incident occurred on Saturday when the… [+1529 chars] ",
+                          article.content ?? "",
                           style: textTheme.bodyMedium?.copyWith(
                             letterSpacing: 0,
                             fontWeight: .w500,
@@ -57,6 +108,7 @@ class NewsCard extends StatelessWidget {
                                 : AppColors.darkPrimaryText,
                           ),
                         ),
+                        Spacer(),
                         Bounceable(
                           onTap: () {},
                           child: Container(
@@ -93,22 +145,65 @@ class NewsCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
-          spacing: 10,
+          crossAxisAlignment: .start,
           children: [
             SizedBox(
               width: .infinity,
               height: height * 0.27,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Assets.images.rectangle2.image(),
+                child:
+                    (article.urlToImage == null ||
+                        article.urlToImage!.trim().isEmpty)
+                    ? Container(
+                        width: double.infinity,
+                        height: 200,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainerHighest,
+                        child: Icon(
+                          Icons.image_not_supported_outlined,
+                          size: 40,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      )
+                    : CachedNetworkImage(
+                        imageUrl: article.urlToImage!,
+                        width: double.infinity,
+                        height: 200,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) => Skeletonizer.zone(
+                          child: Bone(
+                            width: double.infinity,
+                            height: 200,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        errorWidget: (context, url, error) => Container(
+                          width: double.infinity,
+                          height: 200,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest,
+                          child: Icon(
+                            Icons.broken_image_outlined,
+                            size: 40,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
+                          ),
+                        ),
+                      ),
               ),
             ),
+            SizedBox(height: 10),
             Text(
               maxLines: 2,
               overflow: .ellipsis,
-              "40-year-old man falls 200 feet to his death while canyoneering at national park",
+              article.title ?? "",
               style: textTheme.bodyLarge?.copyWith(fontWeight: .w700),
             ),
+            Spacer(),
             Row(
               spacing: 16,
               mainAxisAlignment: .spaceBetween,
@@ -118,7 +213,7 @@ class NewsCard extends StatelessWidget {
                   child: Text(
                     maxLines: 2,
                     overflow: .ellipsis,
-                    "By : DANIEL NIEMANN Associated Press, MIKE CORDER Associated Press",
+                    article.author ?? "By:Unknown",
                     style: textTheme.bodySmall?.copyWith(
                       letterSpacing: 0,
                       fontWeight: .w500,
@@ -128,7 +223,7 @@ class NewsCard extends StatelessWidget {
                 Text(
                   maxLines: 2,
                   overflow: .ellipsis,
-                  "15 minutes ago",
+                  article.publishedAt.toString(),
                   style: textTheme.bodySmall?.copyWith(
                     letterSpacing: 0,
                     fontWeight: .w500,
