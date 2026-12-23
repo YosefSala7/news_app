@@ -4,6 +4,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:news_app/core/models/articles_model.dart';
 import 'package:news_app/core/provider/settings_provider.dart';
 import 'package:news_app/core/theme/app_colors.dart';
+import 'package:news_app/features/home/presenter/widgets/web_view_page.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -110,7 +111,15 @@ class NewsCard extends StatelessWidget {
                         ),
                         Spacer(),
                         Bounceable(
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    WebviewPage(url: article.url ?? ""),
+                              ),
+                            );
+                          },
                           child: Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 16),
