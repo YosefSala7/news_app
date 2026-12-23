@@ -213,7 +213,7 @@ class NewsCard extends StatelessWidget {
                   child: Text(
                     maxLines: 2,
                     overflow: .ellipsis,
-                    article.author ?? "By:Unknown",
+                    "By: ${article.author ?? "Unknown"}",
                     style: textTheme.bodySmall?.copyWith(
                       letterSpacing: 0,
                       fontWeight: .w500,
@@ -223,7 +223,7 @@ class NewsCard extends StatelessWidget {
                 Text(
                   maxLines: 2,
                   overflow: .ellipsis,
-                  article.publishedAt.toString(),
+                  dateToString(article.publishedAt),
                   style: textTheme.bodySmall?.copyWith(
                     letterSpacing: 0,
                     fontWeight: .w500,
@@ -236,4 +236,15 @@ class NewsCard extends StatelessWidget {
       ),
     );
   }
+}
+
+String dateToString(DateTime? date) {
+  if (date != null) {
+    final diff = DateTime.now().difference(date);
+    if (diff.inDays > 0) return '${diff.inDays} days ago';
+    if (diff.inHours > 0) return '${diff.inHours} hours ago';
+    if (diff.inMinutes > 0) return '${diff.inMinutes} minutes ago';
+    return 'now';
+  }
+  return "";
 }

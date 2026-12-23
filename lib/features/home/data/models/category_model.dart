@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:news_app/core/gen/assets.gen.dart';
 
 class CategoryModel {
   String name;
-  Image lightImg;
-  Image darkImg;
+  String lightImg;
+  String darkImg;
   CategoryModel({
     required this.darkImg,
     required this.lightImg,
@@ -14,38 +13,38 @@ class CategoryModel {
 
 List<CategoryModel> categories = [
   CategoryModel(
-    darkImg: Assets.images.generalDark.image(),
-    lightImg: Assets.images.generalLight.image(),
+    darkImg: Assets.images.generalDark.path,
+    lightImg: Assets.images.generalLight.path,
     name: "General",
   ),
   CategoryModel(
-    darkImg: Assets.images.busniessDark.image(),
-    lightImg: Assets.images.busniessLight.image(),
-    name: "Business",
+    darkImg: Assets.images.busniessDark.path,
+    lightImg: Assets.images.busniessLight.path,
+    name: "Business", 
   ),
   CategoryModel(
-    darkImg: Assets.images.sportDark.image(),
-    lightImg: Assets.images.sportLight.image(),
+    darkImg: Assets.images.sportDark.path,
+    lightImg: Assets.images.sportLight.path,
     name: "Sports",
   ),
   CategoryModel(
-    darkImg: Assets.images.technologyDark.image(),
-    lightImg: Assets.images.technologyLight.image(),
+    darkImg: Assets.images.technologyDark.path,
+    lightImg: Assets.images.technologyLight.path,
     name: "Technology",
   ),
   CategoryModel(
-    darkImg: Assets.images.entertainmentDark.image(),
-    lightImg: Assets.images.entertainmentLight.image(),
+    darkImg: Assets.images.entertainmentDark.path,
+    lightImg: Assets.images.entertainmentLight.path,
     name: "Entertainment",
   ),
   CategoryModel(
-    darkImg: Assets.images.helthDark.image(),
-    lightImg: Assets.images.helthLight.image(),
+    darkImg: Assets.images.helthDark.path,
+    lightImg: Assets.images.helthLight.path,
     name: "Health",
   ),
   CategoryModel(
-    darkImg: Assets.images.scienceDark.image(),
-    lightImg: Assets.images.scienceLight.image(),
+    darkImg: Assets.images.scienceDark.path,
+    lightImg: Assets.images.scienceLight.path,
     name: "Science",
   ),
 ];

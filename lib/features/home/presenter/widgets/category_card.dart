@@ -18,7 +18,6 @@ class CategoryCard extends StatelessWidget {
   void Function() onSlide;
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final textTheme = Theme.of(context).textTheme;
     final settingsProvider = Provider.of<SettingsProvider>(context);
@@ -30,11 +29,17 @@ class CategoryCard extends StatelessWidget {
           settingsProvider.isDark()
               ? ClipRRect(
                   borderRadius: BorderRadius.circular(24),
-                  child: category.darkImg,
+                  child: Image.asset(
+                    category.darkImg,
+                    cacheWidth: width.round(),
+                  ),
                 )
               : ClipRRect(
                   borderRadius: BorderRadius.circular(24),
-                  child: category.lightImg,
+                  child: Image.asset(
+                    category.lightImg,
+                    cacheWidth: width.round(),
+                  ),
                 ),
           Padding(
             padding: const EdgeInsets.all(16.0),
