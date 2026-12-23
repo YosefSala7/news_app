@@ -7,9 +7,9 @@ class SourcesProvider extends ChangeNotifier {
   String? errorMsg;
   bool isLoading = true;
 
-  Future<void> getSources(String category, String language) async {
+  Future<void> getSources(String category) async {
     reset();
-    final response = await getAllSources(category, language);
+    final response = await getAllSources(category);
     response.fold(
       (error) {
         errorMsg = error;

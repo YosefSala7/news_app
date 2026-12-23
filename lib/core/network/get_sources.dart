@@ -8,13 +8,11 @@ import 'package:news_app/core/network/api_endpoints.dart';
 
 Future<Either<String, List<SourceModel>>> getAllSources(
   String categoryID,
-  String language,
 ) async {
   try {
     Map<String,dynamic> params   = {
       "apiKey": ApiConstants.apiKEY,
       "category": categoryID.toLowerCase(),
-      "language": language,
     };
     final response = await http.get(
       Uri.https(ApiConstants.domain, ApiEndpoints.sources, params),

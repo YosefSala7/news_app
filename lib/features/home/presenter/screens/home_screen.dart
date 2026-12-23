@@ -205,7 +205,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                     if (category != null) {
                                       sourcesProvider.getSources(
                                         category!,
-                                        value.toString(),
                                       );
                                     }
                                     Navigator.pop(context);
@@ -261,17 +260,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                   setState(() {
                                     category = element.name;
                                   });
-                                  sourcesProvider
-                                      .getSources(
-                                        category!,
-                                        AppLocalizations.of(context)!
-                                            .localeName,
-                                      )
-                                      .then((value) {
-                                        articleProvider.getArticles(
-                                          sourcesProvider.sources![0].id,
-                                        );
-                                      });
+                                  sourcesProvider.getSources(category!).then((
+                                    value,
+                                  ) {
+                                    articleProvider.getArticles(
+                                      sourcesProvider.sources![0].id,
+                                    );
+                                  });
                                 },
                               );
                             }),
