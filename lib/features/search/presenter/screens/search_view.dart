@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/core/l10n/app_localizations.dart';
 import 'package:news_app/core/provider/articles_provider.dart';
 import 'package:news_app/features/home/presenter/widgets/error_widget.dart';
 import 'package:news_app/features/home/presenter/widgets/loading_articles.dart';
@@ -24,6 +25,7 @@ class SearchView extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: SearchTextField(
+                hintText: AppLocalizations.of(context)!.searchHint,
                 controller: searchController,
                 onChanged: (value) async {
                   await Future.delayed(Duration(seconds: 2), () {
@@ -72,7 +74,7 @@ class SearchView extends StatelessWidget {
                   if (articlesProvider.searchedArticles != null &&
                       articlesProvider.searchedArticles!.isEmpty)
                     ErrorAnimationWidget(
-                      title: "No articles found for your search",
+                      title: AppLocalizations.of(context)!.noArticlesFoundForSearch,
                     ),
                 ],
               ),

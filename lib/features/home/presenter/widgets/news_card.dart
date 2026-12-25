@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:news_app/core/l10n/app_localizations.dart';
 import 'package:news_app/core/models/articles_model.dart';
 import 'package:news_app/core/provider/settings_provider.dart';
 import 'package:news_app/core/theme/app_colors.dart';
@@ -129,7 +130,7 @@ class NewsCard extends StatelessWidget {
                             ),
                             alignment: Alignment.center,
                             child: Text(
-                              'View Full Article',
+                              AppLocalizations.of(context)!.viewFullArticle,
                               style: textTheme.bodyLarge?.copyWith(
                                 color: AppColors.getText(context),
                                 fontWeight: .bold,
@@ -222,7 +223,7 @@ class NewsCard extends StatelessWidget {
                   child: Text(
                     maxLines: 2,
                     overflow: .ellipsis,
-                    "By: ${article.author ?? "Unknown"}",
+                    "${AppLocalizations.of(context)!.byLabel}${article.author ?? AppLocalizations.of(context)!.unknown}",
                     style: textTheme.bodySmall?.copyWith(
                       letterSpacing: 0,
                       fontWeight: .w500,
@@ -232,7 +233,7 @@ class NewsCard extends StatelessWidget {
                 Text(
                   maxLines: 2,
                   overflow: .ellipsis,
-                  dateToString(article.publishedAt),
+                  dateToString(article.publishedAt,context),
                   style: textTheme.bodySmall?.copyWith(
                     letterSpacing: 0,
                     fontWeight: .w500,
@@ -247,12 +248,12 @@ class NewsCard extends StatelessWidget {
   }
 }
 
-String dateToString(DateTime? date) {
+String dateToString(DateTime? date,BuildContext context) {
   if (date != null) {
     final diff = DateTime.now().difference(date);
-    if (diff.inDays > 0) return '${diff.inDays} days ago';
-    if (diff.inHours > 0) return '${diff.inHours} hours ago';
-    if (diff.inMinutes > 0) return '${diff.inMinutes} minutes ago';
+    if (diff.inDays > 0) return AppLocalizations.of(context)!.daysAgo(diff.inDays);
+    if (diff.inHours > 0) return AppLocalizations.of(context)!.hoursAgo(diff.inHours);
+    if (diff.inMinutes > 0) return AppLocalizations.of(context)!.minutesAgo(diff.inMinutes);
     return 'now';
   }
   return "";

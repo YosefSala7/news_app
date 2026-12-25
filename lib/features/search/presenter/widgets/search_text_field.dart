@@ -11,7 +11,7 @@ class SearchTextField extends StatelessWidget {
     super.key,
     required this.controller,
     this.onChanged,
-    this.hintText = 'Search',
+    required this.hintText,
   });
 
   @override

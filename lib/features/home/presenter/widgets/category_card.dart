@@ -1,6 +1,7 @@
 import 'package:action_slider/action_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:news_app/core/gen/assets.gen.dart';
+import 'package:news_app/core/l10n/app_localizations.dart';
 import 'package:news_app/core/provider/settings_provider.dart';
 import 'package:news_app/core/theme/app_colors.dart';
 import 'package:news_app/features/home/data/models/category_model.dart';
@@ -47,7 +48,7 @@ class CategoryCard extends StatelessWidget {
               spacing: 44,
               children: [
                 Text(
-                  category.name,
+                  category.getLocalizedName(context),
                   style: textTheme.headlineMedium?.copyWith(
                     color: settingsProvider.isDark()
                         ? AppColors.lightPrimaryText
@@ -79,7 +80,7 @@ class CategoryCard extends StatelessWidget {
                     child: Align(
                       alignment: AlignmentGeometry.centerEnd,
                       child: Text(
-                        'View All',
+                        AppLocalizations.of(context)!.viewAll,
                         style: textTheme.titleLarge?.copyWith(
                           color: AppColors.primaryText(context),
                           fontWeight: .w500,

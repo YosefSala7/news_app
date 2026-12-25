@@ -1,0 +1,123 @@
+{
+  "@@locale": "ar",
+  "categoryGeneral": "عام",
+  "@categoryGeneral": {
+    "description": "Category name for general news"
+  },
+  "categoryBusiness": "الأعمال",
+  "@categoryBusiness": {
+    "description": "Category name for business news"
+  },
+  "categorySports": "رياضة",
+  "@categorySports": {
+    "description": "Category name for sports news"
+  },
+  "categoryTechnology": "تقنية",
+  "@categoryTechnology": {
+    "description": "Category name for technology news"
+  },
+  "categoryEntertainment": "ترفيه",
+  "@categoryEntertainment": {
+    "description": "Category name for entertainment news"
+  },
+  "categoryHealth": "صحة",
+  "@categoryHealth": {
+    "description": "Category name for health news"
+  },
+  "categoryScience": "علوم",
+  "@categoryScience": {
+    "description": "Category name for science news"
+  },
+  "appBarTitle": "الرئيسية",
+  "@appBarTitle": {
+    "description": "Title displayed in the app bar when no category is selected"
+  },
+  "goToHome": "العودة إلى الرئيسية",
+  "@goToHome": {
+    "description": "Drawer item label for navigating to home"
+  },
+  "theme": "المظهر",
+  "@theme": {
+    "description": "Drawer item label for theme settings"
+  },
+  "language": "اللغة",
+  "@language": {
+    "description": "Drawer item label for language settings"
+  },
+  "english": "English",
+  "@english": {
+    "description": "Language selection option for English"
+  },
+  "arabic": "العربية",
+  "@arabic": {
+    "description": "Language selection option for Arabic"
+  },
+  "dark": "الوضع الليلي",
+  "@dark": {
+    "description": "Theme mode option for dark mode"
+  },
+  "light": "الوضع النهاري",
+  "@light": {
+    "description": "Theme mode option for light mode"
+  },
+  "goodMorning": "صباح الخير\nإليك بعض الأخبار",
+  "@goodMorning": {
+    "description": "Welcome message shown on the home screen"
+  },
+  "viewAll": "عرض الكل",
+  "@viewAll": {
+    "description": "Button label to view all articles in a category"
+  },
+  "noSourcesForLanguage": "لا توجد مصادر لهذه اللغة",
+  "@noSourcesForLanguage": {
+    "description": "Error message shown when there are no sources for the selected language"
+  },
+  "noArticlesFromSource": "لا توجد مقالات من هذا المصدر",
+  "@noArticlesFromSource": {
+    "description": "Error message shown when there are no articles from a selected source"
+  },
+  "noArticlesFoundForSearch": "لا توجد مقالات مطابقة لبحثك",
+  "@noArticlesFoundForSearch": {
+    "description": "Error message shown when no articles match the search query"
+  },
+  "byLabel": "بواسطة: ",
+  "@byLabel": {
+    "description": "Label prefix for article author display"
+  },
+  "unknown": "غير معروف",
+  "@unknown": {
+    "description": "Default value when author is unknown"
+  },
+  "viewFullArticle": "عرض المقالة الكاملة",
+  "@viewFullArticle": {
+    "description": "Button label to view the full article"
+  },
+  "searchHint": "بحث",
+  "@searchHint": {
+    "description": "Hint text for the search field"
+  },
+  "daysAgo": "منذ {count} يوم",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "منذ {count} ساعة",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesAgo": "منذ {count} دقيقة",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

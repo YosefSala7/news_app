@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:news_app/core/gen/assets.gen.dart';
+import 'package:news_app/core/l10n/app_localizations.dart';
 import 'package:news_app/core/provider/articles_provider.dart';
 import 'package:news_app/core/provider/settings_provider.dart';
 import 'package:news_app/core/provider/sources_provider.dart';
@@ -19,7 +20,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String? category;
+  CategoryModel? category;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   decoration: BoxDecoration(color: AppColors.lightBackground),
                   child: Center(
                     child: Text(
-                      "News App",
+                      AppLocalizations.of(context)!.appBarTitle,
                       style: textTheme.headlineSmall?.copyWith(
                         fontWeight: .bold,
                         color: AppColors.lightPrimaryText,
@@ -71,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             Assets.icons.homeIcn.image(width: 24),
                             Text(
-                              "Go To Home",
+                              AppLocalizations.of(context)!.goToHome,
                               style: textTheme.titleMedium?.copyWith(
                                 color: AppColors.darkPrimaryText,
                                 fontWeight: .bold,
@@ -91,7 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 width: 24,
                               ),
                               Text(
-                                "Theme",
+                                AppLocalizations.of(context)!.theme,
                                 style: textTheme.titleMedium?.copyWith(
                                   color: AppColors.darkPrimaryText,
                                   fontWeight: .bold,
@@ -122,11 +123,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                 items: [
                                   DropdownMenuItem(
                                     value: ThemeMode.dark,
-                                    child: Text("Dark"),
+                                    child: Text(AppLocalizations.of(context)!.dark),
                                   ),
                                   DropdownMenuItem(
                                     value: ThemeMode.light,
-                                    child: Text("Light"),
+                                    child: Text(AppLocalizations.of(context)!.light),
                                   ),
                                 ],
                                 onChanged: (value) {
@@ -147,7 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               Assets.icons.globealIcn.image(width: 24),
                               Text(
-                                "Language",
+                                AppLocalizations.of(context)!.language,
                                 style: textTheme.titleMedium?.copyWith(
                                   color: AppColors.darkPrimaryText,
                                   fontWeight: .bold,
@@ -178,11 +179,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                 items: [
                                   DropdownMenuItem(
                                     value: "en",
-                                    child: Text("English"),
+                                    child: Text(AppLocalizations.of(context)!.english),
                                   ),
                                   DropdownMenuItem(
                                     value: "ar",
-                                    child: Text("Arabic"),
+                                    child: Text(AppLocalizations.of(context)!.arabic),
                                   ),
                                 ],
                                 onChanged: (value) {
@@ -190,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     value.toString(),
                                   );
                                   if (category != null) {
-                                    sourcesProvider.getSources(category!);
+                                    sourcesProvider.getSources(category!.name.toLowerCase());
                                   }
                                   Navigator.pop(context);
                                 },
@@ -207,7 +208,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           appBar: AppBar(
             title: Text(
-              category == null ? "Home" : category!,
+              category == null
+                  ? AppLocalizations.of(context)!.appBarTitle
+                  : category!.getLocalizedName(context),
               style: Theme.of(context).textTheme.titleMedium,
             ),
             actions: [
@@ -237,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         spacing: 16,
                         children: [
                           Text(
-                            "Good Morning\nHere is Some News For You",
+                            AppLocalizations.of(context)!.goodMorning,
                             style: textTheme.headlineSmall,
                           ),
                           ...categories.map((element) {
@@ -246,9 +249,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               index: categories.indexOf(element),
                               onSlide: () {
                                 setState(() {
-                                  category = element.name;
+                                  category = element;
                                 });
-                                sourcesProvider.getSources(category!).then((
+                                sourcesProvider.getSources(category!.name.toLowerCase()).then((
                                   value,
                                 ) {
                                   articleProvider.getArticles(
@@ -265,7 +268,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 : Column(
                     spacing: 16,
                     children: [
-                      Expanded(child: CategoryPage(category: category!)),
+                      Expanded(child: CategoryPage(categoryName: category!.name)),
                     ],
                   ),
           ),

@@ -97,6 +97,168 @@ abstract class AppLocalizations {
     Locale('ar'),
     Locale('en'),
   ];
+
+  /// Category name for general news
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get categoryGeneral;
+
+  /// Category name for business news
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get categoryBusiness;
+
+  /// Category name for sports news
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get categorySports;
+
+  /// Category name for technology news
+  ///
+  /// In en, this message translates to:
+  /// **'Technology'**
+  String get categoryTechnology;
+
+  /// Category name for entertainment news
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get categoryEntertainment;
+
+  /// Category name for health news
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get categoryHealth;
+
+  /// Category name for science news
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get categoryScience;
+
+  /// Title displayed in the app bar when no category is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get appBarTitle;
+
+  /// Drawer item label for navigating to home
+  ///
+  /// In en, this message translates to:
+  /// **'Go To Home'**
+  String get goToHome;
+
+  /// Drawer item label for theme settings
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// Drawer item label for language settings
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// Language selection option for English
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// Language selection option for Arabic
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get arabic;
+
+  /// Theme mode option for dark mode
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get dark;
+
+  /// Theme mode option for light mode
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get light;
+
+  /// Welcome message shown on the home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Good Morning\nHere is Some News For You'**
+  String get goodMorning;
+
+  /// Button label to view all articles in a category
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get viewAll;
+
+  /// Error message shown when there are no sources for the selected language
+  ///
+  /// In en, this message translates to:
+  /// **'There Is No Sources For This Language'**
+  String get noSourcesForLanguage;
+
+  /// Error message shown when there are no articles from a selected source
+  ///
+  /// In en, this message translates to:
+  /// **'There Is No Articles From This Source'**
+  String get noArticlesFromSource;
+
+  /// Error message shown when no articles match the search query
+  ///
+  /// In en, this message translates to:
+  /// **'No articles found for your search'**
+  String get noArticlesFoundForSearch;
+
+  /// Label prefix for article author display
+  ///
+  /// In en, this message translates to:
+  /// **'By: '**
+  String get byLabel;
+
+  /// Default value when author is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknown;
+
+  /// Button label to view the full article
+  ///
+  /// In en, this message translates to:
+  /// **'View Full Article'**
+  String get viewFullArticle;
+
+  /// Hint text for the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchHint;
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days ago'**
+  String daysAgo(int count);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hours ago'**
+  String hoursAgo(int count);
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} minutes ago'**
+  String minutesAgo(int count);
 }
 
 class _AppLocalizationsDelegate

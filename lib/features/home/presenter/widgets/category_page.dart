@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/core/l10n/app_localizations.dart';
 import 'package:news_app/core/provider/articles_provider.dart';
 import 'package:news_app/core/provider/sources_provider.dart';
 import 'package:news_app/features/home/presenter/widgets/error_widget.dart';
@@ -9,8 +10,8 @@ import 'package:news_app/features/home/presenter/widgets/tab_item.dart';
 import 'package:provider/provider.dart';
 
 class CategoryPage extends StatefulWidget {
-  new({super.key, required this.category});
-  String category;
+  new({super.key, required this.categoryName});
+  String categoryName;
   @override
   State<CategoryPage> createState() => _CategoryPageState();
 }
@@ -56,7 +57,7 @@ class _CategoryPageState extends State<CategoryPage> {
           ),
         sourcesProvider.sources != null && sourcesProvider.sources!.isEmpty
             ? ErrorAnimationWidget(
-                title: "There Is No Sources For This Language",
+                title: AppLocalizations.of(context)!.noSourcesForLanguage,
               )
             : Expanded(
                 child: Column(
@@ -95,7 +96,8 @@ class _CategoryPageState extends State<CategoryPage> {
                     if (articlesProvider.articles != null &&
                         articlesProvider.articles!.isEmpty)
                       ErrorAnimationWidget(
-                        title: "There Is No Articles From This Source",
+                        title: AppLocalizations.of(context)!
+                            .noArticlesFromSource,
                       ),
                   ],
                 ),

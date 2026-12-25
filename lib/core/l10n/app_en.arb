@@ -1,0 +1,123 @@
+{
+  "@@locale": "en",
+  "categoryGeneral": "General",
+  "@categoryGeneral": {
+    "description": "Category name for general news"
+  },
+  "categoryBusiness": "Business",
+  "@categoryBusiness": {
+    "description": "Category name for business news"
+  },
+  "categorySports": "Sports",
+  "@categorySports": {
+    "description": "Category name for sports news"
+  },
+  "categoryTechnology": "Technology",
+  "@categoryTechnology": {
+    "description": "Category name for technology news"
+  },
+  "categoryEntertainment": "Entertainment",
+  "@categoryEntertainment": {
+    "description": "Category name for entertainment news"
+  },
+  "categoryHealth": "Health",
+  "@categoryHealth": {
+    "description": "Category name for health news"
+  },
+  "categoryScience": "Science",
+  "@categoryScience": {
+    "description": "Category name for science news"
+  },
+  "appBarTitle": "Home",
+  "@appBarTitle": {
+    "description": "Title displayed in the app bar when no category is selected"
+  },
+  "goToHome": "Go To Home",
+  "@goToHome": {
+    "description": "Drawer item label for navigating to home"
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Drawer item label for theme settings"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Drawer item label for language settings"
+  },
+  "english": "English",
+  "@english": {
+    "description": "Language selection option for English"
+  },
+  "arabic": "Arabic",
+  "@arabic": {
+    "description": "Language selection option for Arabic"
+  },
+  "dark": "Dark",
+  "@dark": {
+    "description": "Theme mode option for dark mode"
+  },
+  "light": "Light",
+  "@light": {
+    "description": "Theme mode option for light mode"
+  },
+  "goodMorning": "Good Morning\nHere is Some News For You",
+  "@goodMorning": {
+    "description": "Welcome message shown on the home screen"
+  },
+  "viewAll": "View All",
+  "@viewAll": {
+    "description": "Button label to view all articles in a category"
+  },
+  "noSourcesForLanguage": "There Is No Sources For This Language",
+  "@noSourcesForLanguage": {
+    "description": "Error message shown when there are no sources for the selected language"
+  },
+  "noArticlesFromSource": "There Is No Articles From This Source",
+  "@noArticlesFromSource": {
+    "description": "Error message shown when there are no articles from a selected source"
+  },
+  "noArticlesFoundForSearch": "No articles found for your search",
+  "@noArticlesFoundForSearch": {
+    "description": "Error message shown when no articles match the search query"
+  },
+  "byLabel": "By: ",
+  "@byLabel": {
+    "description": "Label prefix for article author display"
+  },
+  "unknown": "Unknown",
+  "@unknown": {
+    "description": "Default value when author is unknown"
+  },
+  "viewFullArticle": "View Full Article",
+  "@viewFullArticle": {
+    "description": "Button label to view the full article"
+  },
+  "searchHint": "Search",
+  "@searchHint": {
+    "description": "Hint text for the search field"
+  },
+  "daysAgo": "{count} days ago",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count} hours ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesAgo": "{count} minutes ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
