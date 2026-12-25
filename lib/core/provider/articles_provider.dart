@@ -4,12 +4,14 @@ import 'package:news_app/core/network/get_articles.dart';
 
 class ArticlesProvider extends ChangeNotifier {
   List<ArticlesModel>? articles;
+  List<ArticlesModel>? searchedArticles;
   String? errorMsg;
-  bool isLoading = true;
+  bool isLoading = false;
 
   Future<void> getArticles(String sourceID) async {
     reset();
-    final response = await getAllArtickes(sourceID);
+    isLoading = true;
+    final response = await getAllArticles(sourceID);
     response.fold(
       (error) {
         errorMsg = error;
@@ -23,9 +25,34 @@ class ArticlesProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> searchArticles(String q) async {
+    reset();
+    isLoading = true;
+    final response = await getSearchArticles(q);
+    response.fold(
+      (error) {
+        errorMsg = error;
+        isLoading = false;
+      },
+      (data) {
+        searchedArticles = data;
+        isLoading = false;
+      },
+    );
+    notifyListeners();
+  }
+
   void reset() {
     articles = null;
     errorMsg = null;
-    isLoading = true;
+    isLoading = false;
+    notifyListeners();
   }
+  void searchReset() {
+    searchedArticles = null;
+    errorMsg = null;
+    isLoading = false;
+    notifyListeners();
+  }
+
 }

@@ -25,7 +25,7 @@ abstract class AppColors {
   static const Color darkSecondaryText = Color(0xFFA0A0A0);
 
   static const Color darkIcon = Color(0xFFFFFFFF);
-  static const Color darkBorder = Color(0xFF808080);
+  static const Color darkBorder = Color(0xFFFFFFFF);
   static const Color darkDivider = Color(0xFF808080);
 
   static const Color darkContainer = Color(0xFF121212);
@@ -48,7 +48,7 @@ abstract class AppColors {
   static const Color lightSecondaryText = Color(0xFFA0A0A0);
 
   static const Color lightIcon = Color(0xFF171717);
-  static const Color lightBorder = Color(0xFFD9D9D9);
+  static const Color lightBorder = Color(0xFF171717);
   static const Color lightDivider = Color(0xFFD9D9D9);
 
   static const Color lightContainer = Color(0xFFFFFFFF);

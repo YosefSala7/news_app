@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/l10n/app_localizations.dart';
+import 'package:news_app/core/provider/articles_provider.dart';
 import 'package:news_app/core/provider/settings_provider.dart';
+import 'package:news_app/core/provider/sources_provider.dart';
 import 'package:news_app/core/routes/app_routes.dart';
 import 'package:news_app/core/routes/gen_routes.dart';
 import 'package:news_app/core/services/loading_services.dart';
@@ -12,8 +14,13 @@ import 'package:provider/provider.dart';
 void main() {
   configLoading();
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => SettingsProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => SourcesProvider()),
+        ChangeNotifierProvider(create: (context) => ArticlesProvider()),
+        ChangeNotifierProvider(create: (context) => SettingsProvider()),
+      ],
+
       child: MyApp(),
     ),
   );
