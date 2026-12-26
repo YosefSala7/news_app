@@ -18,7 +18,11 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (context) => SourcesProvider()),
         ChangeNotifierProvider(create: (context) => ArticlesProvider()),
-        ChangeNotifierProvider(create: (context) => SettingsProvider()),
+        ChangeNotifierProvider(
+          create: (context) => SettingsProvider()
+            ..getLanguage()
+            ..getTheme(),
+        ),
       ],
 
       child: MyApp(),
