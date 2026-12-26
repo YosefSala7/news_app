@@ -9,7 +9,7 @@ class ErrorAnimationWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Expanded(
+    return SingleChildScrollView(
       child: Column(
         mainAxisAlignment: .center,
         children: [

@@ -15,7 +15,6 @@ class SearchView extends StatelessWidget {
   final articlesScrollController = ScrollController();
 
   @override
-  @override
   Widget build(BuildContext context) {
     final articlesProvider = Provider.of<ArticlesProvider>(context);
     return Scaffold(
